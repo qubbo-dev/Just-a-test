@@ -83,7 +83,7 @@
 <body>
   <main>
     <h1>Privacy Policy</h1>
-    <div class="meta">Gigtick · Last updated September 11, 2026</div>
+    <div class="meta">Gigtick · Last updated October 12, 2026</div>
 
     <p>This privacy policy explains how the <strong>Gigtick</strong> iOS app handles your data.</p>
 
@@ -126,15 +126,15 @@
     </table>
 
     <h3 style="font-size:1.05rem;margin:22px 0 6px;">2. Directly from your device</h3>
-    <p>A few sources are queried straight from the app, without going through our proxy. As with any direct web request, your device's IP address is visible to these services. The app sends only the artist name and a generic <code>User-Agent</code> identifying Gigtick; no account or device identifier is attached.</p>
+    <p>A few sources are queried straight from the app, without going through our proxy. As with any direct web request, your device's IP address is visible to these services. The app sends only the artist's name or public catalogue identifier (their MusicBrainz or Spotify artist ID) and a generic <code>User-Agent</code> identifying Gigtick; no account or device identifier is attached.</p>
     <table>
       <thead>
         <tr><th>Source</th><th>What we ask for</th><th>Why</th></tr>
       </thead>
       <tbody>
         <tr><td>Wikipedia</td><td>Public article summaries</td><td>Short biography on the artist detail screen</td></tr>
-        <tr><td>Discogs</td><td>Public artist profile text</td><td>Biography fallback for artists Wikipedia doesn't cover</td></tr>
-        <tr><td>MusicBrainz</td><td>Artist genres</td><td>Tagging the artist with their style</td></tr>
+        <tr><td>Discogs</td><td>Public artist profile text, and the genres and styles of the artist's releases</td><td>Biography fallback for artists Wikipedia doesn't cover; tagging the artist with their style</td></tr>
+        <tr><td>MusicBrainz</td><td>The artist's identifier, official links and release titles. App versions before 1.2.2 also read artist genres here.</td><td>Finding the artist's Instagram, and telling apart artists who share a name</td></tr>
       </tbody>
     </table>
     <p>All requests are sent over HTTPS. No analytics, ad, or attribution SDKs are involved in any of them.</p>
@@ -152,6 +152,7 @@
 
     <h2>Third-party content</h2>
     <p>Setlists, tour data, artist information, and event listings shown in the app come from third-party services (Spotify, Setlist.fm, Ticketmaster, MusicBrainz, Wikipedia, Discogs, and Apple Music). The app links back to those services. Each is governed by its own terms; the app respects the published rate limits.</p>
+    <p>This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs. ‘Discogs’ is a trademark of Zink Media, LLC.</p>
 
     <h2>Children</h2>
     <p>Gigtick is not directed at children under 13. It does not collect data from any user.</p>
