@@ -83,7 +83,7 @@
 <body>
   <main>
     <h1>Privacy Policy</h1>
-    <div class="meta">Gigtick · Last updated October 12, 2026</div>
+    <div class="meta">Gigtick · Last updated December 22, 2026</div>
 
     <p>This privacy policy explains how the <strong>Gigtick</strong> iOS app handles your data.</p>
 
@@ -94,7 +94,7 @@
     <h2 id="photo-and-video-access">Photo and video access</h2>
     <p>Gigtick can read your Photos library if you grant permission, for two purposes:</p>
     <ol>
-      <li><strong>Smart Import</strong> — finds candidate past-concert clusters in your library by analysing photo metadata (date, location, scene) entirely on your device using Apple Vision. No images leave your device.</li>
+      <li><strong>Smart Import</strong> — finds candidate past-concert clusters in your library by analysing photo metadata (date, location, scene) entirely on your device using Apple Vision. No images leave your device. To suggest the venue and city of a night it found, the app asks Apple Maps about that location (see <a href="#apple-services">Weather and maps</a>).</li>
       <li><strong>Adding media to a concert</strong> — when you pick a photo or video for a concert, Gigtick stores a reference (<code>localIdentifier</code>) back to the original asset in your Photos library. The bytes stay in Photos; the app sandbox does not duplicate them.</li>
     </ol>
 
@@ -110,7 +110,7 @@
     <p>These requests are handled by Apple under your own Apple ID and are subject to <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Gigtick does not receive or store your Apple ID, and we do not see your library.</p>
 
     <h2>Network requests</h2>
-    <p>To enrich the concerts you add, Gigtick looks up public music data. The only thing ever sent in these requests is the artist name, event, or setlist you are looking at — never your identity, your concert history, your photos, or a device identifier. Lookups happen two ways:</p>
+    <p>To enrich the concerts you add, Gigtick looks up public music data. The only thing ever sent to the music sources is the artist name, event, or setlist you are looking at, and Apple's weather and map services get a place and a date. Never your identity, your concert history, your photos, or a device identifier. Lookups happen three ways:</p>
 
     <h3 style="font-size:1.05rem;margin:22px 0 6px;">1. Through our proxy</h3>
     <p>Some sources are reached through a single backend service we host on Cloudflare Workers (<code>https://gig1-api.qubbo.workers.dev</code>). It is a thin, anonymous proxy: it forwards the query, holds the API keys so the app doesn't have to, and adds caching headers so the same query is served from the edge for everyone. Your device's IP is not exposed to these sources.</p>
@@ -137,6 +137,17 @@
         <tr><td>MusicBrainz</td><td>The artist's identifier, official links and release titles. App versions before 1.2.2 also read artist genres here.</td><td>Finding the artist's Instagram, and telling apart artists who share a name</td></tr>
       </tbody>
     </table>
+    <h3 id="apple-services" style="font-size:1.05rem;margin:22px 0 6px;">3. Weather and maps, from Apple</h3>
+    <p>The forecast and the maps come from Apple's own services, straight from your device. Gigtick sends them a location, a date or the text you type, never a photo. Apple handles these requests under <a href="https://www.apple.com/legal/privacy/">its privacy policy</a>.</p>
+    <table>
+      <thead>
+        <tr><th>Source</th><th>What we ask for</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Apple Weather</td><td>The forecast for the venue's coordinates on the date of an upcoming concert</td><td>Showing the weather at the show</td></tr>
+        <tr><td>Apple Maps</td><td>Venues matching what you type, the map around a venue, and the venue and city at a location, including the location of a night Smart Import found in your photos</td><td>Filling in the venue and city, showing where the concert is</td></tr>
+      </tbody>
+    </table>
     <p>All requests are sent over HTTPS. No analytics, ad, or attribution SDKs are involved in any of them.</p>
 
     <h2>What is stored on our servers</h2>
@@ -145,7 +156,12 @@
     <h2 id="cloud-sync">Cloud sync</h2>
     <p>Gigtick syncs your data through your own <strong>private iCloud account</strong> using Apple's CloudKit. When you are signed in to iCloud, the concerts you add — along with their tickets, chosen cover photos, and your achievements — are kept in your personal iCloud private database and synced across the devices signed in to the same Apple ID, so you can pick up where you left off on another iPhone or iPad.</p>
     <p>This data lives in <em>your</em> iCloud account, not on our servers. We cannot see it, and neither can anyone else — the private database is accessible only to you. If you are signed out of iCloud, or if CloudKit is unavailable, the app falls back to a local-only store on the device.</p>
-    <p>The original photos and videos you attach to a concert are <strong>not</strong> copied into iCloud by Gigtick — the app only stores a reference to them in your Photos library (see <a href="#photo-and-video-access">Photo and video access</a> above). Those originals sync only if you have enabled iCloud Photos, which is Apple's own feature, separate from the app.</p>
+    <p>The original photos and videos you attach to a concert are <strong>not</strong> copied into iCloud by Gigtick — the app only stores a reference to them in your Photos library (see <a href="#photo-and-video-access">Photo and video access</a> above). Those originals sync only if you have enabled iCloud Photos, which is Apple's own feature, separate from the app. The one exception is a photo or video you choose to add to a shared concert's album (see <a href="#sharing">Sharing with other people</a> below).</p>
+
+    <h2 id="sharing">Sharing with other people</h2>
+    <p>You can share a concert with people you choose. Sharing is off until you use it, it runs on Apple's iCloud sharing (CloudKit), and nothing goes through our servers. We cannot see what you share.</p>
+    <p><strong>Shared concerts ("Together at the show").</strong> You invite people by sending them a link, and whoever has the link can join, so send it only to people you want in the concert. Everyone in it sees the concert's details (artist, line-up, date, venue and place), each member's name and profile picture, and the photos and videos that members choose to add to its album. Your notes and your ticket are not shared.</p>
+    <p>What you add to the album is a copy, kept in your own iCloud and shared with the others in the concert. When you leave the concert, your copies are deleted from the album and you no longer see the others'; anything someone has already saved to their own Photos stays with them. When the person who started it stops sharing, the sharing ends for everyone. The concert itself stays in each person's own diary.</p>
 
     <h2>Tracking</h2>
     <p>Gigtick does <strong>not</strong> track you across apps or websites. No SDKs for ads, analytics, or attribution are included. The app does not request the App Tracking Transparency permission because nothing it does qualifies as tracking.</p>
